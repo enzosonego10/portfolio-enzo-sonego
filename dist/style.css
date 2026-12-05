@@ -3,7 +3,4 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.data-reveal,[data-reveal]{opacity:1;transform:none}}
 /* Azul de marca extraído da logo Enzo Sonego. */
 :root{--accent:#0167f8;--accent-soft:#8fbcff}
-.stage-orbit{border-color:#0167f855}.orbit-two{border-color:#f2f0e933}.code-card{border-color:#0167f888;box-shadow:25px 25px 0 #0167f812,0 30px 80px #0008}.project-preview:after{border-color:#0167f899;background:#0d1628;color:#cfe1ff}
-/* Garantia dos tons de marca sobre as regras da interface. */
-:root{--accent:#0167f8;--accent-soft:#8fbcff}
 .stage-orbit{border-color:#0167f855}.code-card{border-color:#0167f888;box-shadow:25px 25px 0 #0167f812,0 30px 80px #0008}.project-preview:after{border-color:#0167f899;background:#0d1628;color:#cfe1ff}
