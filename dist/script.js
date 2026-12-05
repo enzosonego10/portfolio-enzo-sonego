@@ -164,17 +164,23 @@ const TECHNOLOGIES = [['Front-end',['HTML5','CSS3','JavaScript'],'Estrutura, est
 const esc = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = value => {try {const url=new URL(value);return ['https:','http:'].includes(url.protocol)?url.href:'';}catch{return '';}};
 const external = (url,label) => safeUrl(url)?`<a class="text-link" href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`:'';
+const projectCategory = project => /sistema|biblioteca|manutenção/i.test(project.category + project.name) ? 'sistema' : /educativo|jogo|conflito|war news/i.test(project.category + project.name) ? 'educativo' : 'web';
 const projectVisual = (project, large = false) => project.image
   ? `<img class="${project.fit === 'contain' ? 'project-image-contain' : ''}" src="${esc(large ? (project.imageLarge || project.image) : project.image)}" alt="Captura${large ? ' em alta definição' : ''} da página de ${esc(project.name)}" loading="lazy" width="2560" height="1760">`
   : `<div class="project-placeholder${large ? ' viewer-placeholder' : ''}" role="img" aria-label="Projeto ${esc(project.name)} sem captura local"><span>PORTFÓLIO</span><strong>${esc(project.name)}</strong><small>CAPTURA A CONFIRMAR</small></div>`;
 document.querySelector('#availability').textContent=CONFIG.availability;
 document.querySelector('#year').textContent=new Date().getFullYear();
-document.querySelector('#projects').innerHTML = PROJECTS.map(p => `<article class="project">
+document.querySelector('#projects').innerHTML = PROJECTS.map(p => `<article class="project" data-category="${projectCategory(p)}">
   <div class="project-preview"><div class="preview-bar" aria-hidden="true"><span>● ● ●</span><span>${esc(p.name)}</span><span>↗</span></div>${projectVisual(p)}</div>
   <p class="category">${esc(p.category)}</p><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p>
   <div class="tags">${p.technologies.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
   <div class="project-actions"><button class="detail-button" data-project="${esc(p.id)}" aria-label="Ampliar projeto ${esc(p.name)}" aria-haspopup="dialog" aria-controls="project-dialog">Ampliar projeto <span aria-hidden="true">⤢</span></button>${external(p.repository,'GitHub')}</div>
 </article>`).join('');
+document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+  const filter = button.dataset.filter;
+  document.querySelectorAll('[data-filter]').forEach(item => item.classList.toggle('is-active', item === button));
+  document.querySelectorAll('#projects .project').forEach(project => project.classList.toggle('is-hidden', filter !== 'all' && project.dataset.category !== filter));
+}));
 document.querySelector('#services').innerHTML=SERVICES.map(([icon,title,description])=>`<article class="service"><span class="service-icon" aria-hidden="true">${icon}</span><h3>${esc(title)}</h3><p>${esc(description)}</p><a href="#contato" data-service="${esc(title)}">Conversar sobre o projeto <span>↗</span></a></article>`).join('');
 document.querySelector('#technologies').innerHTML=TECHNOLOGIES.map(([title,items,note])=>`<article><h3>${esc(title)}</h3><p>${items.map(esc).join(' · ')}</p><small>${esc(note)}</small></article>`).join('');
 const menu=document.querySelector('.menu'),nav=document.querySelector('#navigation');
